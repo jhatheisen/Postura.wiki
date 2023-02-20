@@ -1,3 +1,8 @@
+Stylings
+* Font Family: 'Noto Sans Light 300', sans-serif
+* Button Color: #426DC6
+* Background colors: #1E1F21 darker, #3E3E40 lighter 
+
 Splash
 ![image](https://user-images.githubusercontent.com/106848904/220202307-a20cc061-9a67-4e1e-ba65-e5845cf49e06.png)
 Home page
