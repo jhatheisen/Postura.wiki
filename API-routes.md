@@ -148,6 +148,17 @@ Get details for a single project
    }
 }
 ```
+- Error response: Couldn't find a Project with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "Project couldn't be found",
+    "statusCode": 404
+  }
+  ```
 
 ### - Create a new project
 
@@ -201,6 +212,49 @@ Creates and returns a new project
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
     "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+  }
+}
+```
+
+### - Add a user to a project
+
+Adds a user to a project
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL:/api/projects/:projectId/users/:userId
+  - Headers:
+    - Content-Type: application/json
+  - Body: None
+
+- Successful Response
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+    "user_id": 4,
+    "project_id": 1,
+    "username": "user"
+}
+```
+
+- Error Response Body User already assigned to project
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "user": "User is already assigned to project",
   }
 }
 ```
@@ -311,3 +365,283 @@ Deletes an existing Project.
     "statusCode": 404
   }
   ```
+
+## Tasks
+
+### - Get user's Tasks
+
+Get Tasks the user is assigned
+
+- Require Authentication: true
+- Request
+  - Method: GET
+  - URL: /api/tasks/current
+  - Body: None
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+    "Tasks": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "users": [
+          { 
+            "id": 1,
+            "username": "Henry"
+          },
+          { 
+            "id": 2,
+            "username": "Diane"
+          }
+        "name": "Website Design",
+        "description": "building a cool website",
+        "due_date": "September 19th, 2003"
+        "creation_date": "September 15th, 2003"
+      }
+    ]
+  }
+```
+
+### - Create a new Task
+
+Creates and returns a new Task
+
+- Require Authentication: true
+- Require proper authorization: User must be a part the project
+- Request
+
+  - Method: POST
+  - URL:/api/tasks/projects/:projectId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "name": "Website Design",
+  "description": "building a cool website",
+  "due_date": "September 19th, 2003"
+}
+```
+
+- Successful Response
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+   "id": 1,
+   "project_id": 1,
+   "name": "Website Design",
+   "description": "building a cool website",
+   "due_date": "September 19th, 2003"
+   "creation_date": "September 15th, 2003" (today's date)
+}
+```
+
+- Error Response Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "name": "Project name must be between 3 and 25 characters",
+    "description": "Project description must be less than 250 characters",
+    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+  }
+}
+```
+
+### - Add a user to a task
+
+Adds a user to a task
+
+- Require Authentication: true
+- Require proper authorization: User must be a part of the project
+- Request
+
+  - Method: POST
+  - URL:/api/tasks/:taskId/users/:userId
+  - Headers:
+    - Content-Type: application/json
+  - Body: None
+
+- Successful Response
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+    "user_id": 4,
+    "task_id": 1,
+    "username": "user"
+}
+```
+
+- Error Response Body User isn't added to project
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "user": "User has not been added to the project",
+  }
+}
+```
+
+- Error Response Body User already assigned to task
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "user": "User is already assigned to task",
+  }
+}
+```
+
+
+### - Update/Edit Task
+
+Updates and returns an existing Task.
+
+- Require Authentication: true
+- Require proper authorization: User must be a part of the project
+- Request
+  - Method: PUT
+  - URL: /api/tasks/:taskId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "name": "Website Design",
+  "description": "building a cool website",
+  "due_date": "September 19th, 2003"
+}
+```
+
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+      {
+        "id": 1,
+        "task_id": 1,
+        "project_id": 1,
+        "users": [
+          { 
+            "id": 1,
+            "username": "Henry"
+          },
+          { 
+            "id": 2,
+            "username": "Diane"
+          }
+        "name": "Website Design",
+        "description": "building a cool website",
+        "due_date": "September 19th, 2003"
+        "creation_date": "September 15th, 2003"
+      }
+```
+
+- Error Response Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "name": "Project name must be between 3 and 25 characters",
+    "description": "Project description must be less than 250 characters",
+    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+  }
+}
+```
+
+- Error response: Couldn't find a Task with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  {
+    "message": "Task couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+
+### - Delete a Task
+
+Deletes an existing Task.
+
+- Require Authentication: true
+- Require proper authorization: User must be a part of the project
+- Request
+  - Method: DELETE
+  - URL:/api/tasks/:taskId
+  - Body: none
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+
+    - Content-Type: application.json
+    - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Task with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "Task couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
