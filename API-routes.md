@@ -125,7 +125,6 @@ Get details for a single project
   - Body:
 
 ```json
-{
    {
      "id": 1,
      "owner": { 
@@ -146,7 +145,6 @@ Get details for a single project
      "description": "building a cool website",
      "due_date": "September 19th, 2003"
    }
-}
 ```
 - Error response: Couldn't find a Project with the specified id
   - Status Code: 404
@@ -221,6 +219,7 @@ Creates and returns a new project
 Adds a user to a project
 
 - Require Authentication: true
+- Require proper authorization: Project must belong to the current user
 - Request
 
   - Method: POST
@@ -412,11 +411,11 @@ Get Tasks the user is assigned
 Creates and returns a new Task
 
 - Require Authentication: true
-- Require proper authorization: User must be a part the project
+- Require proper authorization: User must be a part of the project
 - Request
 
   - Method: POST
-  - URL:/api/tasks/projects/:projectId
+  - URL:/api/projects/:projectId/tasks
   - Headers:
     - Content-Type: application/json
   - Body:
