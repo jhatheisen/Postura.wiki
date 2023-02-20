@@ -200,6 +200,114 @@ Creates and returns a new project
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
+    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
   }
 }
 ```
+
+### - Update/Edit Project
+
+Updates and returns an existing Project.
+
+- Require Authentication: true
+- Require proper authorization: Project must belong to the current user
+- Request
+  - Method: PUT
+  - URL: /api/projects/:projectId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "name": "Website Design",
+  "description": "building a cool website",
+  "due_date": "September 19th, 2003"
+}
+```
+
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+   "id": 1,
+   "owner_id": 1,
+   "name": "Website Design",
+   "description": "building a cool website",
+   "due_date": "September 19th, 2003"
+}
+```
+
+- Error Response Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+  "message": "Validation Error",
+  "statusCode": 400,
+  "errors": {
+    "name": "Project name must be between 3 and 25 characters",
+    "description": "Project description must be less than 250 characters",
+    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+  }
+}
+```
+
+- Error response: Couldn't find a Project with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  {
+    "message": "Project couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+### - Delete a Project
+
+Deletes an existing Project.
+
+- Require Authentication: true
+- Require proper authorization: Project must belong to the current user
+- Request
+  - Method: DELETE
+  - URL:/api/projects/:projectId
+  - Body: none
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+
+    - Content-Type: application.json
+    - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Project with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "Project couldn't be found",
+    "statusCode": 404
+  }
+  ```
