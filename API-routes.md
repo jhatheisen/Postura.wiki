@@ -57,3 +57,23 @@ Log in with user details
     "username": "user"
 }
 ```
+### - Log out
+
+Log out of user
+
+- Require Authentication: false
+- Request
+  - Method: GET
+  - URL: /api/auth/logout
+  - Body: None
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+    "message": "User logged out"
+}
+```
