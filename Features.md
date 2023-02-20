@@ -18,6 +18,8 @@
 * Delete tasks
 
 # Bonus
+## Splash Page
+* Complex Splash Page
 ## Priority
 * Priority for each task
 * Changes visual of task based on priority
