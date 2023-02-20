@@ -1,1 +1,1 @@
-![image_2023-02-20_095326215](https://user-images.githubusercontent.com/106848904/220173601-d5080767-50cf-426a-8cb6-a93af10d146e.png)
+![image](https://user-images.githubusercontent.com/106848904/220175270-13f06c6f-3f68-41b9-85f0-e694764b363e.png)
