@@ -192,7 +192,7 @@ Creates and returns a new project
    "owner_id": 1,
    "name": "Website Design",
    "description": "building a cool website",
-   "due_date": "09-13-2002"
+   "due_date": "Fri, 13 Sep 2002 00:00:00 GMT"
 }
 ```
 
@@ -370,7 +370,7 @@ Updates and returns an existing Project.
    "owner_id": 1,
    "name": "Website Design",
    "description": "building a cool website",
-   "due_date": "09-13-2002"
+   "due_date": "Fri, 13 Sep 2002 00:00:00 GMT"
 }
 ```
 
