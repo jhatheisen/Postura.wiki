@@ -114,6 +114,7 @@ Get projects the user is owner or member of
 Get details for a single project
 
 - Require Authentication: true
+- Require proper authorization: User must own or be part of project
 - Request
   - Method: GET
   - URL: /api/projects/:projectId
@@ -146,7 +147,7 @@ Get details for a single project
      "due_date": "September 19th, 2003"
    }
 ```
-- Error response: Couldn't find a Project with the specified id
+- Error response: Couldn't find a Project with the specified id or user is not part of project
   - Status Code: 404
   - Headers:
     - Content-Type: application/json
