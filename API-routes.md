@@ -281,7 +281,7 @@ Adds a user to a project
   }
   ```
 
-Remove a User from a project
+### - Remove a User from a project
 
 - Require Authentication: True
 - Require proper authorization: Project must belong to the current user
@@ -626,7 +626,7 @@ Adds a user to a task
   }
   ```
 
-Remove a User from a Task
+### - Remove a User from a Task
 
 - Require Authentication: True
 - Require proper authorization: User must be a part of the project
