@@ -176,7 +176,7 @@ Creates and returns a new project
 {
   "name": "Website Design",
   "description": "building a cool website",
-  "due_date": "September 19th, 2003"
+  "due_date": "09-13-2002"
 }
 ```
 
@@ -192,7 +192,7 @@ Creates and returns a new project
    "owner_id": 1,
    "name": "Website Design",
    "description": "building a cool website",
-   "due_date": "September 19th, 2003"
+   "due_date": "09-13-2002"
 }
 ```
 
@@ -354,7 +354,7 @@ Updates and returns an existing Project.
 {
   "name": "Website Design",
   "description": "building a cool website",
-  "due_date": "September 19th, 2003"
+  "due_date": "09-13-2002"
 }
 ```
 
@@ -370,7 +370,7 @@ Updates and returns an existing Project.
    "owner_id": 1,
    "name": "Website Design",
    "description": "building a cool website",
-   "due_date": "September 19th, 2003"
+   "due_date": "09-13-2002"
 }
 ```
 
@@ -388,7 +388,7 @@ Updates and returns an existing Project.
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted '12-31-2020'"
+    "due_date": "Invalid date format, must be formatted '09-13-2002'"
   }
 }
 ```
