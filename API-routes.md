@@ -210,7 +210,7 @@ Creates and returns a new project
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be a datetime object"
+    "due_date": "Invalid date format, must be formatted '12-31-2020'"
   }
 }
 ```
@@ -310,7 +310,7 @@ Updates and returns an existing Project.
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+    "due_date": "Invalid date format, must be formatted '12-31-2020'"
   }
 }
 ```
