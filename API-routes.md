@@ -243,7 +243,7 @@ Adds a user to a project
 }
 ```
 
-- Error Response Body User already assigned to project
+- Error Response: User already assigned to project
   - Status Code: 400
   - Headers:
     - Content-Type: application/json
@@ -258,6 +258,84 @@ Adds a user to a project
   }
 }
 ```
+* Error response: Couldn't find a User with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "User couldn't be found",
+    "statusCode": 404
+  }
+  ```
+* Error response: Couldn't find a Project with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "Project couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+Remove a User from a project
+
+- Require Authentication: True
+- Require proper authorization: Project must belong to the current user
+- Request
+  - Method: DELETE
+  - URL: /api/project/:projectId/user/:userId
+  - Body: None
+
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "User successfully removed",
+    "statusCode": 200
+  }
+  ```
+
+* Error response: Couldn't find a User with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "User couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+* Error response: Couldn't find a Project with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "Project couldn't be found",
+    "statusCode": 404
+  }
+  ```
+* Error response: User exists but is not added to project
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "User is not added to project",
+    "statusCode": 400
+  }
+  ```
 
 ### - Update/Edit Project
 
@@ -524,6 +602,85 @@ Adds a user to a task
   }
 }
 ```
+
+* Error response: Couldn't find a User with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "User couldn't be found",
+    "statusCode": 404
+  }
+  ```
+* Error response: Couldn't find a Task with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "Task couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+Remove a User from a Task
+
+- Require Authentication: True
+- Require proper authorization: User must be a part of the project
+- Request
+  - Method: DELETE
+  - URL: /api/tasks/:taskId/user/:userId
+  - Body: None
+
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+  ```json
+  {
+    "message": "User successfully removed",
+    "statusCode": 200
+  }
+  ```
+
+* Error response: Couldn't find a User with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "User couldn't be found",
+    "statusCode": 404
+  }
+  ```
+
+* Error response: Couldn't find a Task with the specified id
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "Task couldn't be found",
+    "statusCode": 404
+  }
+  ```
+* Error response: User exists but is not assigned to task
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  * Body:
+  ```json
+  {
+    "message": "User is not assigned to task",
+    "statusCode": 400
+  }
+  ```
 
 
 ### - Update/Edit Task
