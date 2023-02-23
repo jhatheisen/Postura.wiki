@@ -210,7 +210,7 @@ Creates and returns a new project
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted '12-31-2020'"
+    "due_date": "Invalid date format, must be formatted '2020-12-31-'"
   }
 }
 ```
@@ -388,7 +388,7 @@ Updates and returns an existing Project.
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted '09-13-2002'"
+    "due_date": "Invalid date format, must be formatted '2002-09-13'"
   }
 }
 ```
@@ -519,8 +519,8 @@ Creates and returns a new Task
    "project_id": 1,
    "name": "Website Design",
    "description": "building a cool website",
-   "due_date": "September 19th, 2003"
-   "creation_date": "September 15th, 2003" (today's date)
+   "due_date": "2002-09-13"
+   "creation_date": "2002-09-10" (today's date)
 }
 ```
 
@@ -538,7 +538,7 @@ Creates and returns a new Task
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+    "due_date": "Invalid date format, must be formatted '2002-09-13"
   }
 }
 ```
@@ -726,8 +726,8 @@ Updates and returns an existing Task.
           }
         "name": "Website Design",
         "description": "building a cool website",
-        "due_date": "September 19th, 2003"
-        "creation_date": "September 15th, 2003"
+        "due_date": "2002-09-13"
+        "creation_date": "2002-09-10"
       }
 ```
 
@@ -745,7 +745,7 @@ Updates and returns an existing Task.
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted 'Month 01, 2020"
+    "due_date": "Invalid date format, must be formatted '2002-09-13"
   }
 }
 ```
