@@ -745,7 +745,6 @@ Updates and returns an existing Task.
 ```json
       {
         "id": 1,
-        "task_id": 1,
         "project_id": 1,
         "users": [
           { 
