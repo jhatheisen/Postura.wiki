@@ -467,6 +467,36 @@ Get Tasks the user is assigned
       {
         "id": 1,
         "project_id": 1,
+        "name": "Website Design",
+        "description": "building a cool website",
+        "due_date": "09-13-2002"
+        "creation_date": "09-10-2002"
+      }
+    ]
+  }
+```
+
+### - Get Tasks for a project
+
+Get Tasks for the project
+
+- Require Authentication: true
+- Request
+  - Method: GET
+  - URL: /api/projects/:projectId/tasks
+  - Body: None
+- Successful Response
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+```json
+{
+    "Tasks": [
+      {
+        "id": 1,
+        "project_id": 1,
         "users": [
           { 
             "id": 1,
