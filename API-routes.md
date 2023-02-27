@@ -478,8 +478,8 @@ Get Tasks the user is assigned
           }
         "name": "Website Design",
         "description": "building a cool website",
-        "due_date": "September 19th, 2003"
-        "creation_date": "September 15th, 2003"
+        "due_date": "09-13-2002"
+        "creation_date": "09-10-2002"
       }
     ]
   }
@@ -503,7 +503,7 @@ Creates and returns a new Task
 {
   "name": "Website Design",
   "description": "building a cool website",
-  "due_date": "September 19th, 2003"
+  "due_date": "09-13-2002"
 }
 ```
 
@@ -519,8 +519,8 @@ Creates and returns a new Task
    "project_id": 1,
    "name": "Website Design",
    "description": "building a cool website",
-   "due_date": "2002-09-13"
-   "creation_date": "2002-09-10" (today's date)
+   "due_date": "09-13-2002"
+   "creation_date": "09-10-2002" (today's date)
 }
 ```
 
@@ -538,7 +538,7 @@ Creates and returns a new Task
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted '2002-09-13"
+    "due_date": "Invalid date format, must be formatted '09-13-2002"
   }
 }
 ```
@@ -700,7 +700,7 @@ Updates and returns an existing Task.
 {
   "name": "Website Design",
   "description": "building a cool website",
-  "due_date": "September 19th, 2003"
+  "due_date": "09-13-2002"
 }
 ```
 
@@ -726,8 +726,8 @@ Updates and returns an existing Task.
           }
         "name": "Website Design",
         "description": "building a cool website",
-        "due_date": "2002-09-13"
-        "creation_date": "2002-09-10"
+        "due_date": "09-13-2002"
+        "creation_date": "09-10-2002"
       }
 ```
 
@@ -745,7 +745,7 @@ Updates and returns an existing Task.
   "errors": {
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
-    "due_date": "Invalid date format, must be formatted '2002-09-13"
+    "due_date": "Invalid date format, must be formatted '09-13-2002"
   }
 }
 ```
