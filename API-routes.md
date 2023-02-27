@@ -570,6 +570,7 @@ Creates and returns a new Task
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
     "due_date": "Invalid date format, must be formatted '2002-09-13",
+    "due_date": "Due Date must exist",
     "creation_date": "Due date cannot come before today's Date"
   }
 }
@@ -777,6 +778,7 @@ Updates and returns an existing Task.
     "name": "Project name must be between 3 and 25 characters",
     "description": "Project description must be less than 250 characters",
     "due_date": "Invalid date format, must be formatted '2002-09-13",
+    "due_date": "Due Date must exist",
     "creation_date": "Due date cannot come before today's Date"
   }
 }
