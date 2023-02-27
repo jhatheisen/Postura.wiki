@@ -481,6 +481,7 @@ Get Tasks the user is assigned
 Get Tasks for the project
 
 - Require Authentication: true
+- Require proper authorization: User must own or be part of project
 - Request
   - Method: GET
   - URL: /api/projects/:projectId/tasks
